@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 240" width="320" height="240">
+  <title>Producto sin imagen</title>
+  <rect width="320" height="240" fill="#eef3f6"/>
+  <g stroke="#285067" stroke-width="5" stroke-linejoin="round">
+    <path d="M160 38 238 78 160 118 82 78Z" fill="#fff"/>
+    <path d="M82 78 160 118V202L82 162Z" fill="#bcdce7"/>
+    <path d="M238 78 160 118V202L238 162Z" fill="#86b5c8"/>
+    <path d="M121 58 199 98V128" fill="none"/>
+  </g>
+</svg>

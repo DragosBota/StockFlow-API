@@ -1,0 +1,397 @@
+type: collection.insomnia.rest/5.0
+schema_version: "5.1"
+name: StockFlow API
+meta:
+  id: wrk_6e04a5cb05cd48b2957fcc786dec572b
+  created: 1797586666927
+  modified: 1797586666927
+collection:
+  - name: Usuarios
+    meta:
+      id: fld_c52ffc659f994e76b60d552ff803356f
+      created: 1797586666927
+      modified: 1797586666927
+      sortKey: 100
+    children:
+      - url: "{{ _.base_url }}/users/register"
+        name: Registro
+        meta:
+          id: req_2424a572f55a43cb9e34bcbb35fd94a5
+          created: 1797586666927
+          modified: 1797586666927
+          sortKey: 100
+          isPrivate: false
+        method: POST
+        body:
+          mimeType: multipart/form-data
+          params:
+            - name: name
+              value: "Ana"
+              disabled: false
+            - name: email
+              value: "{{ _.email }}"
+              disabled: false
+            - name: password
+              value: "{{ _.password }}"
+              disabled: false
+            - name: image
+              value: ""
+              disabled: false
+              fileName: ""
+              type: file
+        headers:
+          - name: Content-Type
+            value: multipart/form-data
+        settings:
+          renderRequestBody: true
+          encodeUrl: true
+          followRedirects: global
+          cookies:
+            send: true
+            store: true
+          rebuildPath: true
+      - url: "{{ _.base_url }}/users/login"
+        name: Iniciar sesión
+        meta:
+          id: req_68523371a4a042f4b4b105fdc8f5426c
+          created: 1797586666927
+          modified: 1797586666927
+          sortKey: 200
+          isPrivate: false
+        method: POST
+        body:
+          mimeType: application/json
+          text: |-
+            {
+              "email": "{{ _.email }}",
+              "password": "{{ _.password }}"
+            }
+        headers:
+          - name: Content-Type
+            value: application/json
+        settings:
+          renderRequestBody: true
+          encodeUrl: true
+          followRedirects: global
+          cookies:
+            send: true
+            store: true
+          rebuildPath: true
+      - url: "{{ _.base_url }}/users/me"
+        name: Mi perfil
+        meta:
+          id: req_25c2a90e8b6b46faa45805707b0a10d6
+          created: 1797586666927
+          modified: 1797586666927
+          sortKey: 300
+          isPrivate: false
+        method: GET
+        authentication:
+          type: bearer
+          token: "{{ _.token }}"
+        settings:
+          renderRequestBody: true
+          encodeUrl: true
+          followRedirects: global
+          cookies:
+            send: true
+            store: true
+          rebuildPath: true
+      - url: "{{ _.base_url }}/users"
+        name: Listar usuarios
+        meta:
+          id: req_400f7bf427a34ea78360e0369c3f641a
+          created: 1797586666927
+          modified: 1797586666927
+          sortKey: 400
+          isPrivate: false
+        method: GET
+        authentication:
+          type: bearer
+          token: "{{ _.token }}"
+        settings:
+          renderRequestBody: true
+          encodeUrl: true
+          followRedirects: global
+          cookies:
+            send: true
+            store: true
+          rebuildPath: true
+      - url: "{{ _.base_url }}/users/{{ _.user_id }}"
+        name: Consultar usuario
+        meta:
+          id: req_03b18a1c654b41269fc84766afb68d03
+          created: 1797586666927
+          modified: 1797586666927
+          sortKey: 500
+          isPrivate: false
+        method: GET
+        authentication:
+          type: bearer
+          token: "{{ _.token }}"
+        settings:
+          renderRequestBody: true
+          encodeUrl: true
+          followRedirects: global
+          cookies:
+            send: true
+            store: true
+          rebuildPath: true
+      - url: "{{ _.base_url }}/users/{{ _.user_id }}"
+        name: Editar perfil
+        meta:
+          id: req_014bb62634b046bb8b6e784931ec37c0
+          created: 1797586666927
+          modified: 1797586666927
+          sortKey: 600
+          isPrivate: false
+        method: PUT
+        body:
+          mimeType: application/json
+          text: |-
+            {
+              "name": "Ana Ruiz"
+            }
+        headers:
+          - name: Content-Type
+            value: application/json
+        authentication:
+          type: bearer
+          token: "{{ _.token }}"
+        settings:
+          renderRequestBody: true
+          encodeUrl: true
+          followRedirects: global
+          cookies:
+            send: true
+            store: true
+          rebuildPath: true
+      - url: "{{ _.base_url }}/users/{{ _.user_id }}/role"
+        name: Cambiar rol
+        meta:
+          id: req_a09421ee158b4e5eb06852648c3bba6c
+          created: 1797586666927
+          modified: 1797586666927
+          sortKey: 700
+          isPrivate: false
+        method: PUT
+        body:
+          mimeType: application/json
+          text: |-
+            {
+              "role": "admin"
+            }
+        headers:
+          - name: Content-Type
+            value: application/json
+        authentication:
+          type: bearer
+          token: "{{ _.token }}"
+        settings:
+          renderRequestBody: true
+          encodeUrl: true
+          followRedirects: global
+          cookies:
+            send: true
+            store: true
+          rebuildPath: true
+      - url: "{{ _.base_url }}/users/{{ _.user_id }}/products"
+        name: Asignar productos
+        meta:
+          id: req_774b1068ab1243a5a324d018e8c7b4b5
+          created: 1797586666927
+          modified: 1797586666927
+          sortKey: 800
+          isPrivate: false
+        method: PUT
+        body:
+          mimeType: application/json
+          text: |-
+            {
+              "assignedProducts": [
+                "{{ _.product_id }}"
+              ]
+            }
+        headers:
+          - name: Content-Type
+            value: application/json
+        authentication:
+          type: bearer
+          token: "{{ _.token }}"
+        settings:
+          renderRequestBody: true
+          encodeUrl: true
+          followRedirects: global
+          cookies:
+            send: true
+            store: true
+          rebuildPath: true
+      - url: "{{ _.base_url }}/users/{{ _.user_id }}"
+        name: Eliminar cuenta
+        meta:
+          id: req_d2b10912c40e4840bf5179e87e62bd4b
+          created: 1797586666927
+          modified: 1797586666927
+          sortKey: 900
+          isPrivate: false
+        method: DELETE
+        authentication:
+          type: bearer
+          token: "{{ _.token }}"
+        settings:
+          renderRequestBody: true
+          encodeUrl: true
+          followRedirects: global
+          cookies:
+            send: true
+            store: true
+          rebuildPath: true
+  - name: Productos
+    meta:
+      id: fld_41b711d1f9e54676b04e0767d9ed579b
+      created: 1797586666927
+      modified: 1797586666927
+      sortKey: 200
+    children:
+      - url: "{{ _.base_url }}/products"
+        name: Listar productos
+        meta:
+          id: req_95979b9ed4ad49f5a6c4a9a90e0944be
+          created: 1797586666927
+          modified: 1797586666927
+          sortKey: 100
+          isPrivate: false
+        method: GET
+        authentication:
+          type: bearer
+          token: "{{ _.token }}"
+        settings:
+          renderRequestBody: true
+          encodeUrl: true
+          followRedirects: global
+          cookies:
+            send: true
+            store: true
+          rebuildPath: true
+      - url: "{{ _.base_url }}/products/{{ _.product_id }}"
+        name: Consultar producto
+        meta:
+          id: req_70ee80f3e94149dbb6a367df78aa038a
+          created: 1797586666927
+          modified: 1797586666927
+          sortKey: 200
+          isPrivate: false
+        method: GET
+        authentication:
+          type: bearer
+          token: "{{ _.token }}"
+        settings:
+          renderRequestBody: true
+          encodeUrl: true
+          followRedirects: global
+          cookies:
+            send: true
+            store: true
+          rebuildPath: true
+      - url: "{{ _.base_url }}/products"
+        name: Crear producto
+        meta:
+          id: req_9f82deda587d4a5dbc60432719fb2d40
+          created: 1797586666927
+          modified: 1797586666927
+          sortKey: 300
+          isPrivate: false
+        method: POST
+        body:
+          mimeType: application/json
+          text: |-
+            {
+              "name": "Hub USB",
+              "sku": "HUB-004",
+              "category": "Periféricos",
+              "stock": 10,
+              "price": 19.95
+            }
+        headers:
+          - name: Content-Type
+            value: application/json
+        authentication:
+          type: bearer
+          token: "{{ _.token }}"
+        settings:
+          renderRequestBody: true
+          encodeUrl: true
+          followRedirects: global
+          cookies:
+            send: true
+            store: true
+          rebuildPath: true
+      - url: "{{ _.base_url }}/products/{{ _.product_id }}"
+        name: Actualizar producto
+        meta:
+          id: req_0ef3752a1ef54f7aaf34ccf96e96a02f
+          created: 1797586666927
+          modified: 1797586666927
+          sortKey: 400
+          isPrivate: false
+        method: PUT
+        body:
+          mimeType: application/json
+          text: |-
+            {
+              "stock": 12
+            }
+        headers:
+          - name: Content-Type
+            value: application/json
+        authentication:
+          type: bearer
+          token: "{{ _.token }}"
+        settings:
+          renderRequestBody: true
+          encodeUrl: true
+          followRedirects: global
+          cookies:
+            send: true
+            store: true
+          rebuildPath: true
+      - url: "{{ _.base_url }}/products/{{ _.product_id }}"
+        name: Eliminar producto
+        meta:
+          id: req_51d51d89d0f4499abb2f6047edf4f578
+          created: 1797586666927
+          modified: 1797586666927
+          sortKey: 500
+          isPrivate: false
+        method: DELETE
+        authentication:
+          type: bearer
+          token: "{{ _.token }}"
+        settings:
+          renderRequestBody: true
+          encodeUrl: true
+          followRedirects: global
+          cookies:
+            send: true
+            store: true
+          rebuildPath: true
+cookieJar:
+  name: Default Jar
+  meta:
+    id: jar_04027bb7834e4eafb303a3a2cdfb0e0c
+    created: 1797586666927
+    modified: 1797586666927
+environments:
+  name: Base Environment
+  meta:
+    id: env_5cec5a57f61c43138498deb7ca1145b6
+    created: 1797586666927
+    modified: 1797586666927
+    isPrivate: false
+  data:
+    base_url: "http://127.0.0.1:8080/api"
+    email: "ana@example.com"
+    password: ""
+    token: ""
+    user_id: ""
+    product_id: ""
